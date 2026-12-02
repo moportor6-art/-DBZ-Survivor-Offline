@@ -38,6 +38,7 @@ creador, se reemplaza `js/` y nuestros mods se vuelven a enganchar solos.
 | `kiai.js` | Efecto e ícono de la mejora Kiai | `game.js` |
 | `musica.js` | Música mp3 | `game.js` |
 | `misiones.js` | Misiones diarias (4), semanales (3) y retos permanentes con escalones; localStorage `fusion.daily`, `fusion.weekly`, `fusion.retos`. Expone `window.FusionRetos` | `game.js` |
+| `sakuga.js` | Efectos KanaWorks (VFX: KanaWorks_AI, con permiso del autor): crítico, jefe (llega y cae), subir de nivel y transformación; el elemento sale del color del aura. Hojas en `assets/vfx/` (`tools/vfx_pixel.py`). Opción en Gráficos | `graficos.js` |
 | `pestanas.js` | Pestañas para filtrar guerreros | `game.js` |
 | `graficos.js` | Límite de FPS, 90/120 Hz, resolución, modo batería | `game.js` |
 | `actualizaciones.js` | Ventana de Actualizaciones (la hace `Updater.java`) | `game.js` |

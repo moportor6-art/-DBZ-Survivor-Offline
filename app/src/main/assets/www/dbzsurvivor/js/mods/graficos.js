@@ -9,7 +9,7 @@
   const KEY = 'fusion.gfx';
   // En la computadora (sin puente de la APK y con mouse) no hay batería que cuidar: por defecto, los Hz del monitor
   const PC = typeof window.FusionNative === 'undefined' && !(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-  const DEF = { cap: PC ? 0 : 60, res: 'alta', fx: 'todos', shake: true, dmgNums: true, fpsShow: false, battery: 'auto' };
+  const DEF = { cap: PC ? 0 : 60, res: 'alta', fx: 'todos', shake: true, dmgNums: true, fpsShow: false, battery: 'auto', vfx: 'todos' };
   let S = { ...DEF };
   try { S = { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { /* sin almacenamiento */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento */ } };
@@ -33,7 +33,7 @@
   // Lo que se aplica de verdad (el modo batería manda sobre lo elegido, sin borrarlo)
   function eff() {
     if (!saving()) return { ...S };
-    return { ...S, cap: S.cap && S.cap < 30 ? S.cap : 30, res: 'baja', fx: S.fx === 'minimos' ? 'minimos' : 'reducidos' };
+    return { ...S, cap: S.cap && S.cap < 30 ? S.cap : 30, res: 'baja', fx: S.fx === 'minimos' ? 'minimos' : 'reducidos', vfx: S.vfx === 'todos' ? 'jefes' : S.vfx };
   }
   let E = eff();
 
@@ -121,12 +121,14 @@
     res: [['alta', 'Alta'], ['media', 'Media'], ['baja', 'Baja']],
     fx: [['todos', 'Todos'], ['reducidos', 'Reducidos'], ['minimos', 'Mínimos']],
     battery: [['off', 'Apagado'], ['on', 'Encendido'], ['auto', 'Automático']],
+    vfx: [['todos', 'Todos'], ['jefes', 'Jefes y formas'], ['no', 'Apagados']],
     shake: [[true, 'Sí'], [false, 'No']], dmgNums: [[true, 'Sí'], [false, 'No']], fpsShow: [[true, 'Sí'], [false, 'No']],
   };
   const ROWS = [
     ['cap', '🎞️ Límite de FPS', 'Más FPS se ve más fluido pero gasta más batería. A 90/120 el teléfono pone la pantalla a esa frecuencia si la admite.'],
     ['res', '🖼️ Resolución', 'Baja dibuja menos píxeles: el arte se ve igual de pixelado, solo los textos quedan menos nítidos.'],
     ['fx', '✨ Partículas', 'Chispas y explosiones de las técnicas.'],
+    ['vfx', '💥 Efectos KanaWorks', 'Destello en los críticos, rayo y explosión de los jefes, columna al subir de nivel y aura al transformarte. Con el modo batería: solo jefes y formas.'],
     ['shake', '📳 Temblor de cámara', 'Al recibir golpes, transformarte o al caer un jefe.'],
     ['dmgNums', '🔢 Números de daño', 'Los avisos (esquivado, logros…) se siguen viendo.'],
     ['fpsShow', '📈 Mostrar FPS', 'Un contador abajo a la izquierda.'],

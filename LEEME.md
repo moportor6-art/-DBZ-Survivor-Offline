@@ -71,3 +71,10 @@ reemplaza los archivos de su carpeta en `assets/www/` con la versión nueva del 
   `tools/hojas/dbs_fx.py` del juego incluido en la app.
 - Transformaciones cuadro a cuadro (Goku SSJ3, Vegeta SSJ, Gogeta, Vegito, Super Buu, Kid Buu, Broly): hojas de
   Dragon Ball Z: Buu's Fury ripeadas por SpYn, cortadas con `tools/hojas/transformaciones.py`.
+
+## Efectos KanaWorks
+
+DBZ Survivor suma efectos de [KanaWorks SAKUGA VFX](https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx)
+(VFX: KanaWorks_AI, @KanaWorks_AI), usados con permiso del autor y pasados a pixel con `tools/vfx_pixel.py`:
+destello en los críticos, rayo y explosión de los jefes, columna al subir de nivel y aura al transformarte.
+Se eligen en **Gráficos → Efectos KanaWorks** (Todos / Jefes y formas / Apagados).
