@@ -258,13 +258,18 @@ public class MainActivity extends Activity {
      */
     private static final String BACK_JS = "(function(){try{var p=document.getElementById('pause');"
             + "if(typeof G!=='undefined'&&G&&G.mode==='play'&&p&&p.classList.contains('hidden')){"
-            + "document.getElementById('btnPause').click();return 'paused';}}catch(e){}return 'menu';})()";
+            + "document.getElementById('btnPause').click();return 'paused';}"
+            // DB Survivors (edición final): en partida, atrás la pausa (y ya en pausa, no hace nada)
+            + "var bp=document.getElementById('bpause');if(bp&&bp.offsetParent){var sp=document.getElementById('s-pause');"
+            + "if(sp&&sp.classList.contains('hidden'))bp.click();return 'paused';}}catch(e){}return 'menu';})()";
 
     private void handleBack() {
         if (backDialogOpen) return;
         String url = web.getUrl();
         if (url != null && isLocal(Uri.parse(url))) {
-            web.evaluateJavascript(BACK_JS, v -> { if (!"\"paused\"".equals(v)) askExit(); });
+            // En DB Survivors (edición final), atrás fuera de partida vuelve a DBZ Survivor en lugar de salir
+            boolean dbs = url.contains("://dbsurvivors");
+            web.evaluateJavascript(BACK_JS, v -> { if (!"\"paused\"".equals(v)) { if (dbs) web.loadUrl(HOME); else askExit(); } });
         } else if (web.canGoBack()) {
             web.goBack();
         } else {

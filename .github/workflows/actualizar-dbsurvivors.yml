@@ -1,10 +1,9 @@
 name: DB Survivors al día
 
-# Todos los días baja la versión de dbsurvivors.xyz; si cambió, la sube a la rama del juego y compila
-# (la app la recibe sola con el actualizador, como cualquier otro cambio)
+# APAGADO: su creador dejó de darle soporte y dbsurvivors.xyz cerró (404 desde el 20/12/2026).
+# La app guarda su versión final (4/12/2026), preservada con tools/dbsurvivors/preservar.py.
+# Antes corría todos los días; se deja solo a mano, por si la web volviera.
 on:
-  schedule:
-    - cron: '23 10 * * *'   # 4:23 en México
   workflow_dispatch:
 
 permissions:

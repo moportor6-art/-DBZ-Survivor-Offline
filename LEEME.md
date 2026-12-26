@@ -2,7 +2,8 @@
 
 Una sola app Android con los dos juegos, cada uno completo y sin internet:
 
-- **DB Survivors** (dbsurvivors.xyz)
+- **DB Survivors** (dbsurvivors.xyz) · **edición final** (4/12/2026): su creador dejó de darle soporte y la web cerró
+  el 20/12/2026; la app guarda esa última versión, jugable sin conexión (botón «DB Survivors · Edición final» del menú)
 - **DBZ Survivor** (dbz-survivor.com, v2.35.1)
 
 Al abrir la app aparece un menú para elegir. El botón **Atrás** dentro de un juego pregunta antes de volver al menú; en el menú cierra la app.
@@ -51,9 +52,13 @@ Lo único que usa internet: el actualizador (GitHub) y el co-op de DBZ Survivor 
 
 ## Actualizar un juego
 
-DB Survivors se actualiza solo: `.github/workflows/actualizar-dbsurvivors.yml` corre todos los días `tools/dbsurvivors/actualizar.py`
-(baja la versión de dbsurvivors.xyz y vuelve a poner `window.DBS_OFFLINE`); si cambió, la sube y compila. Para hacerlo a mano:
-reemplaza los archivos de su carpeta en `assets/www/` con la versión nueva del creador, vuelve a aplicar el cambio indicado arriba, sube `versionCode` en `app/build.gradle` y recompila.
+DB Survivors ya no se actualiza: la web cerró (404 desde el 20/12/2026) y la copia quedó congelada en su versión final
+(4/12/2026). `tools/dbsurvivors/preservar.py` la deja jugable sin conexión (sin rastreo de anuncios, sin lo que necesitaba
+su servidor —cooperativo, Torneo del Poder, rankings, cuentas—, sin imágenes rotas y con el botón para volver a DBZ Survivor).
+La actualización diaria (`.github/workflows/actualizar-dbsurvivors.yml`, `tools/dbsurvivors/actualizar.py`) quedó apagada;
+solo se puede correr a mano, y después hay que volver a pasar `preservar.py`.
+Lo que la copia nunca bajó y ya no existe: las ilustraciones de anime de `img/` (cortes, retratos grandes, fondos) y las
+páginas aparte (cómo jugar, wiki, notas, créditos).
 
 ## Créditos de sprites y mapas
 

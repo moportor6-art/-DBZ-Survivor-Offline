@@ -2,7 +2,9 @@
 Baja index.html y assets.js, más la música, los sonidos y las fuentes nuevas que nombre el juego, y vuelve a
 poner los cambios de la app: window.DBS_OFFLINE (su modo sin servidor) y el bloque «todo en local»
 (oculta cuentas, donaciones y redes, y ningún enlace sale del juego). Si algo falla, no toca nada.
-Lo corre todos los días .github/workflows/actualizar-dbsurvivors.yml. Uso: python3 actualizar.py"""
+Lo corría todos los días .github/workflows/actualizar-dbsurvivors.yml. Uso: python3 actualizar.py
+YA NO SE USA: la web cerró (404 desde el 20/12/2026). La copia quedó congelada en su versión final (4/12/2026);
+si se corriera y bajara algo, después hay que volver a pasar tools/dbsurvivors/preservar.py."""
 import os, re, sys, urllib.request
 
 SITE = 'https://www.dbsurvivors.xyz/'
